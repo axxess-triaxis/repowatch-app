@@ -189,6 +189,14 @@ def page(title: str, body: str, current: str, hero: bool = False) -> str:
 """
 
 
+# Cloudflare Workers static assets read security headers from site/_headers (see wrangler.toml).
+# render.yaml sets the same headers; tests/test_wrangler.py checks that they match.
+HEADERS = """/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+"""
+
+
 def build(out: Path = SITE) -> None:
     shutil.rmtree(out, ignore_errors=True)
     (out / "assets").mkdir(parents=True)
@@ -211,6 +219,7 @@ def build(out: Path = SITE) -> None:
     }
     for name, (title, md, current, hero) in pages.items():
         (out / name).write_text(page(title, markdown(md), current, hero), "utf-8", newline="\n")
+    (out / "_headers").write_text(HEADERS, "utf-8", newline="\n")
 
 
 if __name__ == "__main__":
