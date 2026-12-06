@@ -1,0 +1,14 @@
+# Cloudflare Workers static assets for the RepoWatch listing site, as an alternative to the Render
+# static site in render.yaml. Nothing to build: site/ is prebuilt by scripts/build_site.py.
+#
+# Deploy: npx wrangler deploy (Workers Builds runs the same command on push once the repo is connected).
+# html_handling "auto-trailing-slash" serves /privacy from privacy.html, like Render's rewrites and
+# Vercel's cleanUrls. Security headers come from site/_headers, mirroring render.yaml's headers.
+# tests/test_wrangler.py keeps this file, site/_headers and render.yaml in step.
+name = "repowatch-site"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./site"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
