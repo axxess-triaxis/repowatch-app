@@ -17,7 +17,7 @@ def _builder():
 
 def test_site_is_up_to_date(tmp_path: Path) -> None:
     _builder().build(tmp_path)
-    for name in ("index.html", "privacy.html", "support.html"):
+    for name in ("index.html", "privacy.html", "support.html", "_headers"):
         fresh = (tmp_path / name).read_text("utf-8")
         committed = (ROOT / "site" / name).read_text("utf-8")
         assert fresh == committed, f"site/{name} is stale: run python scripts/build_site.py"
