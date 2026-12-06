@@ -2,7 +2,7 @@
 
 The Markdown in ``README.md`` and ``docs/`` stays the single source of truth; this
 renders it to static HTML for the GitHub Marketplace listing URLs, served by
-Vercel today (``vercel.json``) and by Render after the move (``render.yaml``). Standard library only. Run after editing the docs:
+Render (``render.yaml``); ``wrangler.toml`` can serve the same files on Cloudflare. Standard library only. Run after editing the docs:
 
     python scripts/build_site.py
 
