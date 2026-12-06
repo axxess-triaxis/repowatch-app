@@ -2,7 +2,7 @@
 
 The Markdown in ``README.md`` and ``docs/`` stays the single source of truth; this
 renders it to static HTML for the GitHub Marketplace listing URLs, served by
-Vercel (see ``vercel.json``). Standard library only. Run after editing the docs:
+Vercel today (``vercel.json``) and by Render after the move (``render.yaml``). Standard library only. Run after editing the docs:
 
     python scripts/build_site.py
 
