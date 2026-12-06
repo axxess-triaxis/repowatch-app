@@ -13,13 +13,13 @@ RepoWatch looks for the failure modes AI-assisted teams actually hit:
 - possible PII in the code, always shown masked
 - near-duplicate repositories
 
-## Status, checked 2026-10-29
+## Status
 
 | | State |
 |---|---|
 | Webhook, audit worker, weekly schedule, AWS CDK stack | **Built** (this repo) |
-| Marketplace listing pages (landing, privacy, support) | **Live** at https://repowatch-app.vercel.app (200) |
-| AWS backend | **Not deployed.** No CloudFormation stack for it in the Triaxis AWS account (checked ap-south-1, us-east-1 and ap-southeast-2) |
+| Marketplace listing pages (landing, privacy, support) | **Live** on Render at https://repowatch-site.onrender.com (200, checked 2026-12-06). The old Vercel URL is down: Vercel has blocked the account since 2026-11-30 |
+| AWS backend | **Not deployed.** No CloudFormation stack for it in the Triaxis AWS account (checked ap-south-1, us-east-1 and ap-southeast-2 on 2026-10-29) |
 | GitHub Marketplace listing | **Draft only**, in [docs/MARKETPLACE_LISTING.md](docs/MARKETPLACE_LISTING.md) |
 
 The same checks run live today inside [PORT4LLEO](https://github.com/axxess-triaxis/port4lleo)'s
