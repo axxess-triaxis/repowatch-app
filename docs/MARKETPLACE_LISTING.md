@@ -22,9 +22,9 @@ It runs on install, weekly, and whenever someone comments `/repowatch run`. It i
 **Pricing:** Free.
 
 **Links:**
-- Privacy policy: https://repowatch-site.onrender.com/privacy (the Render static site `repowatch-site`, from `render.yaml`, serves `site/`, generated from `docs/privacy.md`)
-- Support: https://repowatch-site.onrender.com/support, which points to https://github.com/axxess-triaxis/repowatch-app/issues
-- Homepage: https://repowatch-site.onrender.com/
+- Privacy policy: https://repowatch-listing.onrender.com/privacy (the Render static site `repowatch-listing`, from `render.yaml`, serves `site/`, generated from `docs/privacy.md`)
+- Support: https://repowatch-listing.onrender.com/support, which points to https://github.com/axxess-triaxis/repowatch-app/issues
+- Homepage: https://repowatch-listing.onrender.com/
 
 After editing `README.md`, `docs/privacy.md` or `docs/support.md`, run `python scripts/build_site.py` and commit `site/`. `tests/test_site.py` fails if the site is stale.
 - Documentation: https://github.com/axxess-triaxis/repowatch-app#readme

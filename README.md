@@ -18,7 +18,7 @@ RepoWatch looks for the failure modes AI-assisted teams actually hit:
 | | State |
 |---|---|
 | Webhook, audit worker, weekly schedule, AWS CDK stack | **Built** (this repo) |
-| Marketplace listing pages (landing, privacy, support) | **Live** on Render at https://repowatch-site.onrender.com (200, checked 2026-12-06). The old Vercel URL is down: Vercel has blocked the account since 2026-11-30 |
+| Marketplace listing pages (landing, privacy, support) | **Live** on Render at https://repowatch-listing.onrender.com (200, checked 2026-12-06). The old Vercel URL is down: Vercel has blocked the account since 2026-11-30 |
 | AWS backend | **Not deployed.** No CloudFormation stack for it in the Triaxis AWS account (checked ap-south-1, us-east-1 and ap-southeast-2 on 2026-10-29) |
 | GitHub Marketplace listing | **Draft only**, in [docs/MARKETPLACE_LISTING.md](docs/MARKETPLACE_LISTING.md) |
 
