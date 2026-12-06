@@ -1,8 +1,12 @@
 # Render Blueprint for the RepoWatch listing site (AXXESS Suite plan, step R12: move off Vercel).
 #
 # Vercel has blocked the account since 2026-11-30. The static site is live at
-# https://repowatch-site.onrender.com and the Marketplace listing URLs point there. A custom domain
+# https://repowatch-listing.onrender.com and the Marketplace listing URLs point there. A custom domain
 # still waits on the founder's yes. vercel.json stays until Vercel is retired.
+# The service is repowatch-listing (created 2026-12-06 from main). The first service, repowatch-site,
+# could not be moved off its old branch from the dashboard; delete it once the dashboard allows.
+# Render does not read site/_headers: set Referrer-Policy on the service (Settings, Headers) or
+# sync this file as a Blueprint, which applies the headers below.
 #
 # site/ is prebuilt and committed (scripts/build_site.py; tests/test_site.py fails if it is stale),
 # so there is nothing to build. Static sites on Render are free and do not sleep.
@@ -10,7 +14,7 @@
 # tests/test_render.py checks that every page in site/ has one.
 services:
   - type: web
-    name: repowatch-site
+    name: repowatch-listing
     runtime: static
     branch: main
     autoDeploy: false
