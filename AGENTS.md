@@ -1,0 +1,43 @@
+# AGENTS.md
+
+Guidance for AI coding agents (Claude Code, Codex, Copilot, Cursor and others) working in this repository.
+
+## Purpose
+
+The RepoWatch GitHub App: runs RepoWatch governance audits on granted repositories and keeps the results in one "RepoWatch audit" issue per repository.
+
+## Repository map
+
+- `src/repowatch_app/`: the app (webhooks, audit runner, rendering)
+- `infra/`: AWS CDK app (`app.py`, `stack.py`)
+- `scripts/`: `build_lambda.py`, `build_site.py`
+- `site/`: marketing site
+- `tests/`: `test_app.py`, `test_render.py`, `test_site.py`, `test_wrangler.py`
+- `render.yaml`, `vercel.json`, `wrangler.toml`, `cdk.json`: deploy targets
+
+## Commands
+
+```bash
+python -m venv .venv && . .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+pytest
+python scripts/build_lambda.py
+```
+
+## CI
+
+No workflow yet: run `pytest` locally before pushing.
+
+## Rules
+
+- The app needs only the permissions listed in `docs/SETUP.md`; do not widen them.
+- Keep audit semantics in sync with the RepoWatch repository.
+- Ask before deploying to any target.
+- Never commit secrets, tokens or `.env` files; document new variables by name only.
+- Keep changes small and focused; match the style of the surrounding code.
+
+## Further reading
+
+- `docs/SETUP.md`
+- `docs/privacy.md`
+- `docs/MARKETPLACE_LISTING.md`
