@@ -18,7 +18,7 @@ The RepoWatch GitHub App: runs RepoWatch governance audits on granted repositori
 ## Commands
 
 ```bash
-python -m venv .venv && . .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3.13 -m venv .venv && . .venv/bin/activate   # needs Python >= 3.13 (pyproject.toml); Windows: py -3.13 -m venv .venv, then .venv\Scripts\activate
 pip install -r requirements-dev.txt
 pytest
 python scripts/build_lambda.py
