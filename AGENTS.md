@@ -26,7 +26,7 @@ python scripts/build_lambda.py
 
 ## CI
 
-No workflow yet: run `pytest` locally before pushing.
+`ci.yml` runs pytest on every pull request and on `main`. Run it locally before pushing.
 
 ## Rules
 
