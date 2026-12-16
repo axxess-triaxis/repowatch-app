@@ -1,0 +1,28 @@
+name: CI
+
+# Runs the repository's own checks on every pull request. Before this, the tests only ran by hand.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    name: pytest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      # Versions are pinned in the requirements files; RepoWatch itself is pinned to a commit.
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q
